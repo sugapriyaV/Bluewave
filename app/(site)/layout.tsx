@@ -1,0 +1,5 @@
+import Navbar from "@/components/Navbar";import Footer from "@/components/Footer";import WelcomePopup from "@/components/WelcomePopup";import WhatsAppFloat from "@/components/WhatsAppFloat";import ScrollProgress from "@/components/ScrollProgress";import {SITE,ADDRESS,IG} from "@/lib/data";import {getSettings} from "@/lib/db";
+export const revalidate=60;
+const ld={"@context":"https://schema.org","@type":"LodgingBusiness",name:"Blue Waves Villas",image:`${SITE}/logo.jpg`,telephone:"+917200039766",address:{"@type":"PostalAddress",streetAddress:"No 23, Old Karikattukuppam Road, SH 49",addressLocality:"Muttukadu",addressRegion:"Tamil Nadu",postalCode:"603112",addressCountry:"IN"},sameAs:[IG],url:SITE};
+export default async function SiteLayout({children}:{children:React.ReactNode}){const s=await getSettings();const logo=s.logo_url||"/logo.jpg";
+return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/><ScrollProgress/><Navbar logo={logo}/><WelcomePopup/><main>{children}</main><Footer logo={logo}/><WhatsAppFloat/></>}

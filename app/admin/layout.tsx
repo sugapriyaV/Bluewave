@@ -1,0 +1,12 @@
+"use client";
+import Link from "next/link";import {usePathname} from "next/navigation";import {useEffect,useState} from "react";import {sb} from "@/lib/supabase";import {inp} from "@/components/admin/Field";
+const nav=[["Dashboard","/admin"],["Villas","/admin/villas"],["Media","/admin/media"],["Enquiries","/admin/enquiries"],["Settings","/admin/settings"]];
+export default function AdminLayout({children}:{children:React.ReactNode}){const p=usePathname();const [ok,setOk]=useState<boolean|null>(null);const [e,setE]=useState("");const [pw,setPw]=useState("");const [err,setErr]=useState("");
+useEffect(()=>{if(!sb){setOk(false);return}sb.auth.getSession().then(({data})=>setOk(!!data.session));const {data}=sb.auth.onAuthStateChange((_,s)=>setOk(!!s));return()=>data.subscription.unsubscribe()},[]);
+if(ok===null)return <p className="p-10">Loading…</p>;
+if(!ok)return <div className="grid min-h-screen place-items-center bg-ink p-4"><div className="w-full max-w-sm space-y-3 rounded-2xl bg-ivory p-8"><img src="/logo.jpg" alt="" className="mx-auto h-20 w-20 rounded-full"/><h1 className="text-center font-serif text-3xl">Admin Login</h1>
+{!sb&&<p className="text-sm text-red-700">Supabase is not configured. Add the keys to .env.local.</p>}
+<input className={inp} placeholder="Email" type="email" value={e} onChange={x=>setE(x.target.value)}/><input className={inp} placeholder="Password" type="password" value={pw} onChange={x=>setPw(x.target.value)}/>
+{err&&<p className="text-sm text-red-700">{err}</p>}<button disabled={!sb} className="w-full rounded-lg bg-ink py-2 text-ivory disabled:opacity-40" onClick={async()=>{const {error}=await sb!.auth.signInWithPassword({email:e,password:pw});if(error)setErr(error.message)}}>Sign in</button></div></div>;
+return <div className="flex min-h-screen"><aside className="hidden w-56 shrink-0 bg-ink p-5 text-ivory md:block"><p className="mb-6 font-serif text-xl">Blue Waves <span className="text-gold">Admin</span></p><nav className="space-y-1">{nav.map(([n,h])=><Link key={h} href={h} className={`block rounded-lg px-3 py-2 text-sm ${p===h?"bg-gold text-ink":"hover:bg-ivory/10"}`}>{n}</Link>)}</nav><button onClick={()=>sb!.auth.signOut()} className="mt-8 text-sm text-ivory/60">Sign out</button></aside>
+<div className="flex-1"><div className="flex gap-3 overflow-x-auto bg-ink p-3 text-sm text-ivory md:hidden">{nav.map(([n,h])=><Link key={h} href={h}>{n}</Link>)}</div><div className="p-6 md:p-10">{children}</div></div></div>}

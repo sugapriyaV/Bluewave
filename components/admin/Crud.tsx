@@ -1,0 +1,14 @@
+"use client";
+import {useEffect,useState} from "react";import {sb} from "@/lib/supabase";import {FileField,inp} from "./Field";
+type F={k:string;label:string;t:"text"|"number"|"image"|"video"};
+export default function Crud({table,title,fields,folder}:{table:string;title:string;fields:F[];folder:string}){const [rows,setRows]=useState<any[]>([]);const [ed,setEd]=useState<any|null>(null);const [msg,setMsg]=useState("");
+const load=async()=>{const {data}=await sb!.from(table).select("*").order("sort");setRows(data||[])};useEffect(()=>{load()},[]);
+const save=async()=>{const {id,...rest}=ed;const r=id?await sb!.from(table).update(rest).eq("id",id):await sb!.from(table).insert(rest);setMsg(r.error?r.error.message:"Saved");if(!r.error){setEd(null);load()}};
+const del=async(id:string)=>{if(confirm("Delete this item?")){await sb!.from(table).delete().eq("id",id);load()}};
+return <section className="mb-10"><div className="mb-3 flex items-center justify-between"><h2 className="font-serif text-2xl">{title}</h2><button onClick={()=>setEd({sort:rows.length+1,active:true})} className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold">+ Add</button></div>
+{msg&&<p className="mb-2 text-sm">{msg}</p>}
+<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{rows.map(r=><div key={r.id} className="rounded-xl bg-white p-3 shadow-sm">{(r.image||r.thumbnail)&&<img src={r.image||r.thumbnail} alt="" className="h-28 w-full rounded-lg object-cover"/>}<p className="mt-2 font-semibold">{r.title||"Untitled"}</p><p className="text-xs text-ink/60">Order {r.sort} · {r.active?"Active":"Hidden"}</p>
+<div className="mt-2 flex gap-2 text-xs"><button className="rounded border px-3 py-1" onClick={()=>setEd(r)}>Edit</button><button className="rounded border px-3 py-1" onClick={async()=>{await sb!.from(table).update({active:!r.active}).eq("id",r.id);load()}}>{r.active?"Hide":"Show"}</button><button className="rounded border px-3 py-1 text-red-700" onClick={()=>del(r.id)}>Delete</button></div></div>)}</div>
+{ed&&<div className="fixed inset-0 z-50 grid place-items-center bg-ink/60 p-4"><div className="max-h-[90vh] w-full max-w-md space-y-3 overflow-y-auto rounded-2xl bg-ivory p-6">
+{fields.map(f=>f.t==="image"||f.t==="video"?<FileField key={f.k} label={f.label} kind={f.t} folder={folder} value={ed[f.k]||""} onChange={v=>setEd({...ed,[f.k]:v})}/>:<div key={f.k}><label className="mb-1 block text-xs font-semibold text-ink/70">{f.label}</label><input className={inp} type={f.t} value={ed[f.k]??""} onChange={e=>setEd({...ed,[f.k]:f.t==="number"?+e.target.value:e.target.value})}/></div>)}
+<div className="flex justify-end gap-2"><button className="rounded-lg border px-4 py-2 text-sm" onClick={()=>setEd(null)}>Cancel</button><button className="rounded-lg bg-ink px-4 py-2 text-sm text-ivory" onClick={save}>Save</button></div></div></div>}</section>}

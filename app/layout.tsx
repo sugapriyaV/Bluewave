@@ -1,0 +1,5 @@
+import "./globals.css";import type {Metadata} from "next";import {Cormorant_Garamond,Inter} from "next/font/google";import {SITE} from "@/lib/data";
+const serif=Cormorant_Garamond({subsets:["latin"],weight:["500","600","700"],variable:"--font-serif"});
+const sans=Inter({subsets:["latin"],variable:"--font-sans"});
+export const metadata:Metadata={metadataBase:new URL(SITE),title:{default:"Blue Waves Villas | Private Beach Villas on ECR, Muttukadu Chennai",template:"%s"},description:"Book private pool beach villas and rooms near Muttukadu and Mahabalipuram on ECR, Chennai. Great for family stays, birthdays and group getaways. Enquire on WhatsApp.",keywords:["ECR beach villa","villa with private pool Chennai","Muttukadu villas","Mahabalipuram villa booking","weekend getaway Chennai"],openGraph:{type:"website",siteName:"Blue Waves Villas",images:["/logo.jpg"]},alternates:{canonical:SITE}};
+export default function Root({children}:{children:React.ReactNode}){return <html lang="en" className={`${serif.variable} ${sans.variable}`}><body className="font-sans">{children}</body></html>}

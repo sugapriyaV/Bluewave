@@ -1,0 +1,4 @@
+"use client";
+import {motion} from "framer-motion";import {wa} from "@/lib/data";import WhatsAppIcon from "./WhatsAppIcon";
+export default function WhatsAppFloat(){return <motion.a href={wa("Hi, I would like to enquire about a villa.")} target="_blank" aria-label="Chat on WhatsApp +91 72000 39766" initial={{scale:0}} animate={{scale:1}} whileHover={{scale:1.12}} transition={{type:"spring",delay:1}} className="fixed bottom-5 right-5 z-40 grid h-16 w-16 place-items-center rounded-full bg-[#25D366] text-white shadow-xl">
+<span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-40"/><motion.span animate={{rotate:[0,-14,14,-8,8,0],scale:[1,1.1,1]}} transition={{repeat:Infinity,duration:2.4,repeatDelay:2}} className="relative"><WhatsAppIcon size={34}/></motion.span></motion.a>}
