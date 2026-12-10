@@ -1,0 +1,5 @@
+import Link from "next/link";import {Villa} from "@/lib/data";import {Reveal} from "./Motion";
+export default function VillaCard({v,i=0}:{v:Villa;i?:number}){return <Reveal delay={i*.1}><Link href={`/villas/${v.slug}`} className="group block overflow-hidden rounded-2xl border border-[#efe1d1] bg-white transition duration-500 hover:-translate-y-2 hover:shadow-xl">
+ <div className="relative h-60 overflow-hidden"><img src={v.imgs[0]} alt={v.name} loading="lazy" className="h-full w-full object-cover transition duration-[1400ms] group-hover:scale-110"/><span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-primary">DEMO</span></div>
+ <div className="p-5"><h3 className="text-3xl">{v.name}</h3><p className="my-1 text-sm text-muted">{v.loc} · {v.bhk} BHK · {v.bath} baths · {v.guests} guests</p>
+ <div className="mt-3 flex justify-between font-bold text-primary"><span>From ₹{v.wd.toLocaleString("en-IN")}/night</span><span className="transition group-hover:translate-x-1.5">View details →</span></div></div></Link></Reveal>}

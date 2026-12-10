@@ -1,0 +1,20 @@
+"use client";
+import {useEffect,useState} from "react";
+const ST=["New","Contacted","Booked","Cancelled"];
+type E={id:number;villa:string;name:string;phone:string;ci:string;co:string;status:string;created:string};
+export default function Admin(){
+ const [ok,setOk]=useState(false);const [pw,setPw]=useState("");const [err,setErr]=useState("");const [list,setList]=useState<E[]>([]);const [q,setQ]=useState("");const [st,setSt]=useState("");
+ useEffect(()=>{setOk(sessionStorage.getItem("bw_admin")==="1");setList(JSON.parse(localStorage.getItem("bw_enq")||"[]"))},[]);
+ const save=(l:E[])=>{setList(l);localStorage.setItem("bw_enq",JSON.stringify(l))};
+ const shown=list.filter(e=>(!st||e.status===st)&&(e.name+e.phone).toLowerCase().includes(q.toLowerCase()));
+ const csv=()=>{const r=[["Villa","Name","Phone","Check-in","Check-out","Status"],...shown.map(e=>[e.villa,e.name,e.phone,e.ci,e.co,e.status])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(c=>`"${c}"`).join(",")).join("\n")]));a.download="enquiries.csv";a.click()};
+ if(!ok)return <main className="grid min-h-screen place-items-center bg-cream p-5"><form className="w-full max-w-sm space-y-3 rounded-2xl bg-white p-8" onSubmit={e=>{e.preventDefault();if(pw===(process.env.NEXT_PUBLIC_ADMIN_PASSWORD||"")&&pw){sessionStorage.setItem("bw_admin","1");setOk(true)}else setErr("Wrong password, or NEXT_PUBLIC_ADMIN_PASSWORD is not set in .env.local.")}}>
+  <h1 className="font-serif text-3xl">Bluewave <i className="text-gold">Admin</i></h1><label className="lbl" htmlFor="pw">Password</label><input id="pw" type="password" className="inp" value={pw} onChange={e=>setPw(e.target.value)}/>{err&&<p className="text-sm font-bold text-primary">{err}</p>}<button className="btn w-full">Log in</button></form></main>;
+ return <div className="flex min-h-screen"><aside className="hidden w-60 flex-col bg-deep p-6 text-white md:flex"><h1 className="mb-8 font-serif text-2xl">Bluewave <i className="text-gold">Admin</i></h1>
+  {["Dashboard","Villas","Enquiries","Reports","Settings"].map(n=><span key={n} className={`mb-1 rounded-full px-4 py-2 text-sm ${n==="Enquiries"?"bg-gold text-ink":"opacity-60"}`}>{n}</span>)}
+  <a href="/" className="mt-auto text-sm">View site</a><button className="mt-2 text-left text-sm" onClick={()=>{sessionStorage.removeItem("bw_admin");setOk(false)}}>Log out</button></aside>
+  <main className="flex-1 bg-cream p-6 md:p-10"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-serif text-5xl">Enquiries</h2><button className="btn disabled:opacity-40" disabled={!shown.length} onClick={csv}>Export CSV ({shown.length})</button></div>
+  <div className="my-6 grid gap-3 rounded-2xl border border-[#efe1d1] bg-white p-5 md:grid-cols-2"><div><label className="lbl">Search</label><input className="inp" placeholder="Name or phone" value={q} onChange={e=>setQ(e.target.value)}/></div><div><label className="lbl">Status</label><select className="inp" value={st} onChange={e=>setSt(e.target.value)}><option value="">All</option>{ST.map(s=><option key={s}>{s}</option>)}</select></div></div>
+  {!shown.length?<p className="rounded-2xl bg-white p-8 text-center text-muted">No enquiries match.</p>:<div className="space-y-3">{shown.map(e=><div key={e.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#efe1d1] bg-white p-4"><div><b>{e.name}</b> · {e.phone}<p className="text-sm text-muted">{e.villa} · {e.ci} to {e.co}</p></div>
+   <div className="flex gap-2"><select className="inp !w-auto" value={e.status} onChange={x=>save(list.map(y=>y.id===e.id?{...y,status:x.target.value}:y))}>{ST.map(s=><option key={s}>{s}</option>)}</select><button className="btn" onClick={()=>confirm("Delete this enquiry?")&&save(list.filter(y=>y.id!==e.id))}>Delete</button></div></div>)}</div>}
+  <p className="mt-8 text-xs text-muted">Phase 1: enquiries are stored in this browser. Phase 2 moves them to Supabase with real admin login.</p></main></div>}
