@@ -1,0 +1,6 @@
+import {sb} from "./supabase";import {villas as sv,heroSlides,Villa} from "./data";
+const map=(r:any):Villa=>({slug:r.slug,name:r.name,type:r.type,location:r.location,price:r.price,guests:r.guests,beds:r.beds,baths:r.baths,pool:r.pool,img:r.cover,gallery:(r.gallery?.length?r.gallery:[r.cover,r.cover,r.cover]),video:r.video||"",desc:r.description||"",amenities:r.amenities||[]});
+export async function getVillas():Promise<Villa[]>{try{if(!sb)return sv;const {data}=await sb.from("villas").select("*").eq("active",true).order("created_at");return data&&data.length?data.map(map):sv}catch{return sv}}
+export async function getHero(){try{if(!sb)return heroSlides;const {data}=await sb.from("hero_banners").select("*").eq("active",true).order("sort");return data&&data.length?data.map((r:any)=>({img:r.image,t:r.title,s:r.subtitle||""})):heroSlides}catch{return heroSlides}}
+export async function getStories(){const v=await getVillas();try{if(!sb)return v;const {data}=await sb.from("stories").select("*").eq("active",true).order("sort");return data&&data.length?data.map((r:any)=>({slug:r.id,name:r.title,img:r.thumbnail,video:r.video})):v}catch{return v}}
+export async function getSettings():Promise<Record<string,string>>{try{if(!sb)return{};const {data}=await sb.from("settings").select("*");return Object.fromEntries((data||[]).map((r:any)=>[r.key,r.value]))}catch{return{}}}

@@ -1,0 +1,11 @@
+import Hero from "@/components/Hero";import SearchBar from "@/components/SearchBar";import VideoStories from "@/components/VideoStories";import VillaCard from "@/components/VillaCard";import Reveal from "@/components/Reveal";import SplitHeading from "@/components/SplitHeading";import BookDirect from "@/components/BookDirect";import Testimonials from "@/components/Testimonials";import StayStarts from "@/components/StayStarts";import Tilt from "@/components/Tilt";import Link from "next/link";import {WHY} from "@/lib/data";import {getVillas,getHero,getStories} from "@/lib/db";
+export default async function Home(){const [villas,hero,stories]=await Promise.all([getVillas(),getHero(),getStories()]);return <>
+<Hero slides={hero}/><SearchBar/><VideoStories items={stories}/>
+<section className="mx-auto max-w-7xl px-5 pt-6"><Reveal><p className="text-xs tracking-[.25em] text-goldd">FEATURED STAYS</p></Reveal><SplitHeading className="font-serif text-4xl md:text-5xl" text="Beach villas near Chennai, ECR"/>
+<div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{villas.slice(0,6).map((v,i)=><Reveal key={v.slug} delay={(i%3)*.12} from={i%3===0?"left":i%3===2?"right":"up"}><VillaCard v={v}/></Reveal>)}</div>
+<div className="mt-8 text-center"><Link href="/villas" className="inline-block rounded-xl border border-gold px-8 py-3 transition hover:-translate-y-1 hover:bg-gold">View all villas</Link></div></section>
+<BookDirect/>
+<section className="mx-auto mt-24 max-w-7xl px-5"><Reveal className="text-center"><p className="text-xs tracking-[.25em] text-goldd">WHY CHOOSE US</p></Reveal><SplitHeading className="text-center font-serif text-4xl md:text-5xl" text="Why families and friends choose Blue Waves"/>
+<div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{WHY.map((w,i)=><Reveal key={w.t} delay={(i%3)*.1}><Tilt className="h-full"><div className="h-full rounded-2xl bg-white p-7 shadow-md transition hover:shadow-xl"><span className="grid h-14 w-14 place-items-center rounded-full bg-sand text-2xl">{w.e}</span><h3 className="mt-4 font-serif text-2xl">{w.t}</h3><p className="mt-2 text-sm text-ink/70">{w.d}</p></div></Tilt></Reveal>)}</div></section>
+<div className="mt-24"><Testimonials/></div>
+<StayStarts/></>}

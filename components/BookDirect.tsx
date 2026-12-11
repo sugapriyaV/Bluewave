@@ -1,0 +1,6 @@
+import Parallax from "./Parallax";import Reveal from "./Reveal";import WhatsAppIcon from "./WhatsAppIcon";import {wa} from "@/lib/data";
+export default function BookDirect(){return <section className="mx-auto mt-24 max-w-6xl px-5"><Reveal from="zoom"><div className="grid overflow-hidden border border-sand bg-white md:grid-cols-2">
+<div className="z-10 p-8 md:p-12"><p className="text-xs tracking-[.3em] text-goldd">BOOK DIRECT WITH US</p><h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">Seamless & <span className="text-goldd">hassle-free</span> booking</h2>
+<p className="mt-5 leading-relaxed text-ink/70">Your comfort is our happiness. Tell us your dates and group size, and we will find the right villa and confirm quickly.</p>
+<a href={wa("Hi, I would like to book a villa. Dates and group size:")} target="_blank" className="mt-8 inline-flex items-center gap-2 border border-gold px-6 py-4 text-sm tracking-[.2em] text-goldd transition hover:bg-gold hover:text-ink"><WhatsAppIcon size={18}/>WHATSAPP US</a></div>
+<div className="relative min-h-[280px]"><Parallax src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80" className="absolute inset-0" amount={40}/><div className="absolute inset-0 bg-gradient-to-r from-white via-white/30 to-transparent"/></div></div></Reveal></section>}

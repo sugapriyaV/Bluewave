@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{background:#F7F3EA;color:#2E2620}
+html{scroll-behavior:smooth}
+.ring-story{background:conic-gradient(from 0deg,#B99B60,#E5D7BB,#B99B60);}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

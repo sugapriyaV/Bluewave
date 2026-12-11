@@ -1,0 +1,6 @@
+import Link from "next/link";import {MapPin} from "lucide-react";import {Villa} from "@/lib/data";import Tilt from "./Tilt";
+export default function VillaCard({v}:{v:Villa}){return <Tilt className="h-full"><Link href={`/villas/${v.slug}`} className="group block h-full overflow-hidden rounded-2xl bg-white shadow-md transition hover:shadow-2xl">
+<div className="relative overflow-hidden"><img src={v.img} alt={v.name} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-110"/><span className="absolute bottom-3 right-3 translate-y-4 rounded-full bg-ink/85 px-4 py-1.5 text-xs text-ivory opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">View villa →</span></div>
+<div className="p-5"><h3 className="font-serif text-2xl">{v.name}</h3><p className="mt-1 flex items-center gap-1 text-sm text-ink/60"><MapPin size={14}/>{v.location}</p>
+<div className="mt-3 flex flex-wrap gap-x-4 text-sm text-ink/70"><span>👥 {v.guests} guests</span><span>🛏️ {v.beds} beds</span>{v.pool&&<span>🏊 Pool</span>}</div>
+<p className="mt-4 font-semibold text-goldd">₹{v.price.toLocaleString("en-IN")} <span className="text-xs font-normal text-ink/60">/ night</span></p></div></Link></Tilt>}
