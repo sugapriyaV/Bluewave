@@ -1,0 +1,13 @@
+import type {Metadata} from "next";import ContactMap from "@/components/ContactMap";import Reveal from "@/components/Reveal";import {Phone,MapPin,Instagram,Mail} from "lucide-react";import WhatsAppIcon from "@/components/WhatsAppIcon";import {getSettings,siteInfo} from "@/lib/db";import PageBanner from "@/components/PageBanner";
+export const metadata:Metadata={alternates:{canonical:"/contact"},title:"Contact Blue Waves Villas And Resorts | Muttukadu, ECR Chennai",description:"Contact Blue Waves Villas And Resorts at Old Karikattukuppam Road, Muttukadu, Chennai. Call or WhatsApp to book your beach villa."};
+export default async function Contact(){const raw=await getSettings();const site=siteInfo(raw);
+const handle=(()=>{try{return "@"+new URL(site.instagram).pathname.split("/").filter(Boolean)[0]}catch{return site.instagram}})();
+const I=({Icon,children}:{Icon:any;children:React.ReactNode})=><div className="flex gap-3 rounded-xl bg-white p-4 shadow-sm"><Icon className="mt-1 shrink-0 text-goldd" size={20}/><div>{children}</div></div>;
+const set=raw;
+return <div><PageBanner image={set.contact_hero_image||"https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=2000&q=80"} title="Contact Us"/>
+<div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 lg:grid-cols-[1.3fr_1fr]"><Reveal><ContactMap src={site.embed}/></Reveal>
+<Reveal delay={.15} className="space-y-4"><div className="rounded-2xl bg-white p-6 shadow-sm"><h2 className="font-serif text-3xl">We&apos;re Here to Help You!</h2><p className="mt-3 leading-relaxed text-ink/75">Planning your next getaway? Have questions about our villas, availability or booking process? We&apos;d love to hear from you!</p><p className="mt-3 leading-relaxed text-ink/75">Our team is happy to assist you in finding the perfect stay for your vacation.</p></div><I Icon={MapPin}><b>Address</b><p className="text-sm text-ink/70">{site.address}</p><a href={site.mapLink} target="_blank" className="text-sm text-goldd underline">Open in Google Maps</a></I>
+<I Icon={Phone}><b>Phone / WhatsApp</b><p><a href={`tel:+${site.wa}`} className="text-sm text-ink/70">{site.phone}</a></p></I>
+{site.email&&<I Icon={Mail}><b>Email</b><p><a href={`mailto:${site.email}`} className="text-sm text-ink/70">{site.email}</a></p></I>}
+<I Icon={Instagram}><b>Instagram</b><p><a href={site.instagram} target="_blank" className="text-sm text-ink/70">{handle}</a></p></I>
+<a href={`https://wa.me/${site.wa}?text=${encodeURIComponent("Hi, I would like to enquire about a villa.")}`} target="_blank" className="flex items-center justify-center gap-2 rounded-xl bg-ink py-3 font-semibold text-ivory transition hover:bg-goldd"><WhatsAppIcon size={18}/>Chat on WhatsApp</a></Reveal></div></div>}
